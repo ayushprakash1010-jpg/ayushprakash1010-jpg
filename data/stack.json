@@ -1,0 +1,66 @@
+{
+  "about": "Which of my projects use which tool, counted from their package files and imports. Edit this file and the stack drawing follows.",
+  "projects": [
+    "BuildMetric", "TenderProof", "Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel", "Monterra Realty", "Ignova Consulting",
+    "Bharat Sutram", "Deepak Crane Service", "Health Tracking", "Eye Gaze", "MedBot", "FastBlogs", "CoinDigest", "Travel Planner"
+  ],
+  "floors": [
+    {
+      "name": "Interface",
+      "tools": {
+        "React": ["TenderProof", "Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel", "Monterra Realty", "Ignova Consulting", "Deepak Crane Service", "Health Tracking", "Eye Gaze", "FastBlogs", "CoinDigest", "Travel Planner"],
+        "Tailwind CSS": ["TenderProof", "Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel", "Monterra Realty", "Ignova Consulting", "Eye Gaze", "Travel Planner"],
+        "TypeScript": ["TenderProof", "Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel", "Monterra Realty", "Ignova Consulting"],
+        "Next.js": ["TenderProof", "Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel", "Ignova Consulting"]
+      }
+    },
+    {
+      "name": "Services",
+      "tools": {
+        "NestJS": ["Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel"],
+        "Python": ["BuildMetric", "TenderProof", "QuestEdge", "MedBot"],
+        "FastAPI": ["BuildMetric", "QuestEdge", "MedBot"],
+        "Auth0": ["Pulse", "QuestEdge"],
+        "Socket.IO": ["Pulse"]
+      }
+    },
+    {
+      "name": "AI",
+      "tools": {
+        "Gemini": ["BuildMetric", "TenderProof", "Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel"],
+        "Qdrant": ["GCC Quest", "Ignova Bot", "India BizIntel"],
+        "Tesseract": ["BuildMetric", "TenderProof"],
+        "PyMuPDF": ["BuildMetric", "QuestEdge"],
+        "MediaPipe": ["Health Tracking", "Eye Gaze"]
+      }
+    },
+    {
+      "name": "Queues",
+      "tools": {
+        "Redis": ["Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel"],
+        "BullMQ": ["GCC Quest", "Ignova Bot", "India BizIntel"],
+        "pg-boss": ["QuestEdge"]
+      }
+    },
+    {
+      "name": "Data",
+      "tools": {
+        "PostgreSQL": ["BuildMetric", "TenderProof", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel"],
+        "Prisma": ["QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel"],
+        "Amazon S3": ["BuildMetric", "TenderProof", "QuestEdge"],
+        "MongoDB": ["Pulse"]
+      }
+    },
+    {
+      "name": "Foundations",
+      "tools": {
+        "GitHub Actions": ["BuildMetric", "TenderProof", "Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel"],
+        "Docker": ["BuildMetric", "TenderProof", "Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel"],
+        "Jest": ["Pulse", "QuestEdge", "GCC Quest", "Ignova Bot", "India BizIntel"],
+        "Playwright": ["BuildMetric", "TenderProof", "Pulse"],
+        "Vitest": ["TenderProof", "Pulse"],
+        "pytest": ["BuildMetric", "TenderProof"]
+      }
+    }
+  ]
+}
