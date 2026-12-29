@@ -77,7 +77,7 @@ A hiring marketplace built on referrals, for companies, recruiters and candidate
 
 ### GCC Quest
 
-Follows news about global companies opening capability centres in India and drafts LinkedIn posts about it. It drops repeats, scores each story for impact from 1 to 10, and writes a draft for the ones at 8 or more. Nothing is scheduled until a person approves it.
+Follows news about global companies opening capability centres in India and drafts LinkedIn posts about it. It drops repeats, scores each story for impact from 1 to 10, and drafts the ones at 8 or more, plus the few that AI picks in a daily news search. Nothing is scheduled until a person approves it.
 
 <a href="https://gcc-quest-web.vercel.app">
 <picture>
