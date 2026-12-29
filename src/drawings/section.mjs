@@ -47,8 +47,10 @@ export function section({ theme: c, narrow, stack }) {
   });
   const loop = new Loop(s, LOOP);
   const furn = { stroke: c.furn, 'stroke-width': 1.3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+  const dimFill = c.name === 'dark' ? '0.16' : '0.24';
+  const dimStroke = c.name === 'dark' ? '0.22' : '0.28';
   s.style(`.q{fill:${c.mark};stroke:${c.name === 'dark' ? c.mark : c.ink};stroke-width:1;animation:on ${LOOP}s linear infinite both}`);
-  s.keyframes('on', [[0, 'fill-opacity:0;stroke-opacity:0'], [[1, 87], 'fill-opacity:1;stroke-opacity:1'], [[89, 100], 'fill-opacity:0;stroke-opacity:0']]);
+  s.keyframes('on', [[0, `fill-opacity:${dimFill};stroke-opacity:${dimStroke}`], [[1, 87], 'fill-opacity:1;stroke-opacity:1'], [[89, 100], `fill-opacity:${dimFill};stroke-opacity:${dimStroke}`]]);
 
   // Ground first: the last floor is below it.
   const rand = seeded(17);
