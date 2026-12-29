@@ -1,7 +1,7 @@
 // Detail: a room on a drawing becomes lines on a measurement sheet, and each line keeps its source.
 import { Sheet } from '../lib/sheet.mjs';
 import { Loop } from '../lib/loop.mjs';
-import { rect, hatch, dimension, onMark } from '../lib/parts.mjs';
+import { rect, hatch, dimension } from '../lib/parts.mjs';
 import { r2, pt } from '../lib/geometry.mjs';
 
 // Room 3600 x 3000 with 230 mm walls. Every quantity below is the product of its own row.
@@ -23,7 +23,7 @@ export function buildmetric({ theme: c, narrow }) {
   const loop = new Loop(s, 15);
   s.style('.z{stroke-dasharray:1}');
   const at = (i) => 0.7 + i * 2.7;
-  const brick = hatch(s, 'h', c.mid, 5, 0.9);
+  const brick = hatch(s, 'h', c.mid, 5, 0.9), litBrick = hatch(s, 'hl', c.onMark, 5, 0.9);
 
   // Plan, at 0.05 px per mm. (ox, oy) is the inside corner of the room.
   const k = 0.05, t = 230 * k, w = 3600 * k, d = 3000 * k;
@@ -36,11 +36,22 @@ export function buildmetric({ theme: c, narrow }) {
     rect(ox - t, bottom, door[0] - ox + t, t), rect(door[1], bottom, ox + w + t - door[1], t),
   ].join('');
   const leaf = 900 * k;
+  const wall = rect(narrow ? ox - t : ox + w, oy, t, d); // the wall whose line to the sheet is shortest
+
+  // The floor is bright only until its row is filled. After that it stays soft, so the wall and the
+  // door can be seen lighting up against it.
+  const SOFT = 0.3, end = loop.seconds - 0.7;
+  const floor = loop.frames([
+    [[0, at(0)], 'fill-opacity:0'], [[at(0) + 0.35, at(1)], 'fill-opacity:1'],
+    [[at(1) + 0.35, end], `fill-opacity:${SOFT}`], [[end + 0.35, loop.seconds], 'fill-opacity:0'],
+  ]);
+  const label = (str, o) => (c.name === 'light' ? s.text(str, o)
+    : s.text(str, { ...o, style: loop.hide(at(0), at(1)) }) + s.text(str, { ...o, color: c.onMark, opacity: 0, style: loop.show(at(0), at(1)) }));
 
   s.add(
-    s.path(rect(ox, oy, w, d), { fill: c.mark, style: loop.show(at(0)) }),
+    s.path(rect(ox, oy, w, d), { fill: c.mark, 'fill-opacity': SOFT, style: floor }),
     s.path(wallPieces, { fill: brick }),
-    s.path(rect(ox - t, oy, t, d), { fill: c.mark, style: loop.show(at(1)) }),
+    s.g({ style: loop.show(at(1)) }, s.path(wall, { fill: c.mark }), s.path(wall, { fill: litBrick })),
     s.path(`M${pt(door[0], bottom)}V${r2(bottom - leaf)}A${leaf} ${leaf} 0 0 1 ${pt(door[1], bottom)}Z`, { fill: c.mark, stroke: c.mark, 'stroke-width': 3, style: loop.show(at(2)) }),
     s.path(rect(win[0], oy - t, win[1] - win[0], t), { fill: c.red, 'fill-opacity': 0.85, style: loop.show(at(3)) }),
     s.path(`M${pt(ox, oy)}H${r2(ox + w)}V${r2(bottom)}H${r2(door[1])}v${t}H${r2(ox + w + t)}V${r2(oy - t)}H${r2(win[1])}v${t}M${pt(win[0], oy)}v${-t}H${r2(ox - t)}V${r2(bottom + t)}H${r2(door[0])}v${-t}H${r2(ox)}V${r2(oy)}`, { stroke: c.ink, 'stroke-width': 1.8, 'stroke-linejoin': 'miter' }),
@@ -51,9 +62,9 @@ export function buildmetric({ theme: c, narrow }) {
     dimension(s, { x0: ox - t - 24, y0: oy, x1: ox - t - 24, y1: bottom, label: '3000', color: c.mid, size: 15 }),
   );
   s.add(
-    onMark(s, loop, 'Room 1', { x: ox + w * 0.63, y: oy + d * 0.44, size: 19, anchor: 'middle', weight: 1.7 }, at(0), 14.3),
-    onMark(s, loop, 'W1', { x: (win[0] + win[1]) / 2, y: oy + 17, size: 13.5, anchor: 'middle', weight: 1.4 }, at(0), 14.3),
-    onMark(s, loop, 'D1', { x: door[1] + 10, y: bottom - 8, size: 13.5, weight: 1.4 }, at(0), 14.3),
+    label('Room 1', { x: ox + w * 0.63, y: oy + d * 0.44, size: 19, anchor: 'middle', weight: 1.7 }),
+    label('W1', { x: (win[0] + win[1]) / 2, y: oy + 17, size: 13.5, anchor: 'middle', weight: 1.4 }),
+    label('D1', { x: door[1] + 10, y: bottom - 8, size: 13.5, weight: 1.4 }),
   );
 
   // The sheet.
@@ -65,7 +76,9 @@ export function buildmetric({ theme: c, narrow }) {
   const y = (i) => ty + rh * (i + 1);
   const mid = (i) => y(i) + rh / 2 + size * 0.31;
   const anchors = [
-    [ox + w - 14, oy + d * 0.7], [ox - t / 2, oy + d * 0.62], [door[0] + 15, bottom - 14], [win[1] - 8, oy - t / 2],
+    narrow ? [ox + w - 14, oy + d * 0.7] : [ox + w - 14, y(0) + rh / 2],
+    narrow ? [ox - t / 2, oy + d * 0.62] : [ox + w + t / 2, y(1) + rh / 2],
+    [door[0] + 15, bottom - 14], [win[1] - 8, oy - t / 2],
   ];
   ROWS.forEach((r, i) => {
     const review = r.h === undefined;
@@ -90,7 +103,9 @@ export function buildmetric({ theme: c, narrow }) {
     const end = [tx, y(i) + rh / 2];
     // On a phone the window's line goes round the outside, so it never crosses the room's name.
     const round = i === 3 ? `V${r2(oy - t - 8)}H${r2(ox + w + t + 10)}V228` : `L${pt(ax - 8, 228)}`;
-    const bend = narrow ? `${round}H2.5V${r2(end[1])}H${tx}` : `L${pt(tx - 26, ay)}L${pt(tx - 12, end[1])}L${pt(...end)}`;
+    // The door's line leaves through the doorway, so it never crosses the door's own tag.
+    const out = i === 2 ? `V${r2(bottom + t + 11)}H${tx - 12}V${r2(end[1])}` : `L${pt(tx - 26, ay)}L${pt(tx - 12, end[1])}`;
+    const bend = narrow ? `${round}H2.5V${r2(end[1])}H${tx}` : `${out}L${pt(...end)}`;
     s.add(s.path(`M${pt(ax, ay)}${bend}`, { class: 'z', pathLength: 1, stroke: color, 'stroke-width': 1.3, 'stroke-linejoin': 'round', opacity: 0, style: loop.draw(at(i) + 0.1, 0.55, at(i) + 2.3) }),
       `<circle cx="${r2(ax)}" cy="${r2(ay)}" r="3.4" fill="${color}" opacity="0" style="${loop.show(at(i), at(i) + 2.3, 0.2)}"/>`);
   });
