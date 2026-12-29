@@ -10,8 +10,15 @@ node src/check.mjs     # look for broken files, links and text (add --links to o
 node src/preview.mjs   # show the page as GitHub would, in preview/index.html
 ```
 
-[The Redraw workflow](../.github/workflows/redraw.yml) runs the first three every morning and after every
+[The Redraw workflow](../.github/workflows/redraw.yml) runs the first three every day and after every
 change in this folder. It commits only when a drawing or a number has changed.
+
+It would rather show yesterday's numbers than wrong ones:
+
+- If GitHub cannot be reached, the last good numbers stay. After four days the check fails, so it gets noticed.
+- If the calendar comes back empty, or a quarter smaller than before, nothing is written and the run fails.
+- If the pull request search is cut short or drops that far, the last confirmed count stays.
+- If a large fall is real, run Redraw by hand and tick "Accept a large fall in the numbers".
 
 ## What is where
 
@@ -28,6 +35,8 @@ change in this folder. It commits only when a drawing or a number has changed.
 ## Rules the drawings follow
 
 - Each drawing exists four times: dark and light, wide and phone.
+- The hero says everything from its first frame. Its motion only lights the letters.
+- No box is ever blank. If an answer has not arrived yet, the box says what it is waiting for.
 - The shapes are drawn finished, and animation only adds motion. Someone who has asked their computer for
   less motion sees the complete drawing, standing still.
 - Yellow means checked. Red means a person has to look.

@@ -2,8 +2,13 @@ name: Redraw
 
 on:
   schedule:
-    - cron: '17 1 * * *' # 06:47 in New Delhi
+    - cron: '17 1 * * *' # 06:47 in New Delhi, but GitHub can start it hours later
   workflow_dispatch:
+    inputs:
+      accept_drop:
+        description: Accept a large fall in the numbers (tick only if it is real)
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['src/**', 'data/stack.json', '.github/workflows/redraw.yml']
@@ -31,6 +36,7 @@ jobs:
         run: node src/fetch.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          ACCEPT_DROP: ${{ inputs.accept_drop }}
 
       - name: Draw
         run: node src/build.mjs
@@ -38,14 +44,27 @@ jobs:
       - name: Check
         run: node src/check.mjs
 
-      - name: Commit if anything changed
+      # If someone pushes during this run, draw again on top of their work. Rebasing would stop on a
+      # conflict whenever both sides had redrawn the same picture.
+      - name: Publish if anything changed
         run: |
-          git add README.md assets data/github.json
-          if git diff --cached --quiet; then
-            echo "Nothing changed."
-            exit 0
-          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Redraw with the latest numbers'
-          git push
+          for attempt in 1 2 3; do
+            git add README.md assets data/github.json
+            if git diff --cached --quiet; then
+              echo "Nothing changed."
+              exit 0
+            fi
+            git commit -m 'Redraw with the latest numbers'
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            echo "::notice::Someone pushed during this run. Drawing again on top of their work."
+            cp data/github.json "$RUNNER_TEMP/github.json"
+            git fetch --depth=1 origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            cp "$RUNNER_TEMP/github.json" data/github.json
+            node src/build.mjs
+            node src/check.mjs
+          done
+          echo "::error::Could not publish after three tries."
+          exit 1

@@ -36,7 +36,7 @@ export function elevation({ theme: c, narrow, data }) {
   const dark = c.name === 'dark';
   const LOOP = 18, sweep = 5.5;
   s.style(`.b{fill:${dark ? '#1a222c' : c.ink};stroke:${dark ? '#5b6672' : c.ink};stroke-width:1}.q{fill:${c.mark}}.r{stroke:${dark ? '#5b6672' : c.ink};stroke-width:1.1}.g{stroke:${c.faint};stroke-width:1;stroke-dasharray:2 5}`
-    + `.on{animation:on ${LOOP}s linear infinite both}.k{animation:sway 7s ease-in-out infinite alternate}`);
+    + `.on{animation:on ${LOOP}s linear infinite both}`);
   s.keyframes('on', [[0, 'opacity:0'], [[1.6, 92], 'opacity:1'], [[95, 100], 'opacity:0']]);
 
   // Height lines first, so the street stands in front of them.
@@ -113,7 +113,7 @@ function kite(s, { c, weeks, px, ground, pitch, x0, narrow }) {
   if (!best) return;
   const ax = x0 + (best.i + 0.5) * pitch, ay = ground - best.n * px;
   const kx = ax + best.dir * pitch * (reach - 0.4), ky = Math.max(58, ay - 26);
-  s.keyframes('sway', [[0, 'transform:rotate(-3deg)'], [100, 'transform:rotate(3.5deg)']]);
+  s.style('.k{animation:sway 7s ease-in-out infinite alternate}').keyframes('sway', [[0, 'transform:rotate(-3deg)'], [100, 'transform:rotate(3.5deg)']]);
   s.add(s.g({ class: 'k', style: `transform-origin:${r2(ax)}px ${r2(ay)}px` },
     s.path(`M${r2(ax)} ${r2(ay)}Q${r2((ax + kx) / 2)} ${r2(Math.max(ay, ky) + 9)} ${r2(kx)} ${r2(ky)}`, { stroke: c.mid, 'stroke-width': 0.8 }),
     s.g({ transform: `translate(${r2(kx)} ${r2(ky)}) rotate(${best.dir * 24})` },

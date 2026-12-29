@@ -70,6 +70,10 @@ for (const t of targets) {
 expect(!/\b(TODO|FIXME|TBD|lorem|your[-_]?(name|username|email))\b|example\.com/i.test(readme), 'README.md still has a placeholder');
 
 const data = JSON.parse(read('data/github.json')), { days, total, activeDays } = data.contributions;
+expect(total > 0, 'data/github.json holds no contributions at all, so the calendar was not read properly');
+const age = (day) => (Date.now() - Date.parse(`${day}T00:00Z`)) / 86_400_000; // a fresh calendar ends today or yesterday
+expect(age(data.updated) < 4, `data/github.json stops at ${data.updated}. Run node src/fetch.mjs; if that cannot reach GitHub, the numbers are out of date`);
+expect(data.mergedPullRequests === null || age(data.mergedOn) < 4, `the pull request count was last confirmed on ${data.mergedOn}. If a large fall is real, fetch with ACCEPT_DROP=true`);
 expect(days.length >= 365 && days.every(([d, n], i) => Number.isInteger(n) && n >= 0 && (!i || d > days[i - 1][0])), 'data/github.json does not hold a full year in order');
 expect(days.reduce((a, [, n]) => a + n, 0) === total && days.filter(([, n]) => n).length === activeDays, 'data/github.json does not add up');
 expect(readme.includes(`${total.toLocaleString('en-US')} contributions on ${activeDays} days`), 'README.md shows old numbers');

@@ -8,6 +8,8 @@ const OPTIONS = ['Library', 'Canteen', 'Roof garden'];
 // Running totals after each burst. Percentages are worked out from these.
 const TALLY = [[5, 3, 4], [12, 5, 9], [21, 8, 13]];
 const BURSTS = [0.6, 4.0, 7.4];
+// Votes, bars and percentages all leave together, so the screen never shows a result without its votes.
+const LEAVE = 12.8, FADE = 0.3;
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 
 export function pulse({ theme: c, narrow }) {
@@ -41,7 +43,7 @@ export function pulse({ theme: c, narrow }) {
     const fresh = sum(tally) - (b ? sum(TALLY[b - 1]) : 0);
     for (const q of order.slice(used, used + fresh)) {
       const t = BURSTS[b] + rand() * 0.7;
-      s.add(`<circle cx="${r2(q.x)}" cy="${r2(q.y)}" r="${seatR}" fill="${c.mark}" stroke="${c.ink}" stroke-width="${c.name === 'dark' ? 0 : 1.1}" style="${loop.show(t, 12.8, 0.15)}"/>`);
+      s.add(`<circle cx="${r2(q.x)}" cy="${r2(q.y)}" r="${seatR}" fill="${c.mark}" stroke="${c.ink}" stroke-width="${c.name === 'dark' ? 0 : 1.1}" style="${loop.frames([[[0, t], 'opacity:0'], [[t + 0.15, LEAVE], 'opacity:1'], [[LEAVE + FADE, loop.seconds], 'opacity:0']])}"/>`);
       s.add(`<circle cx="${r2(q.x)}" cy="${r2(q.y)}" r="2.6" fill="${c.ink}" opacity="0" style="${loop.frames([
         [[0, t], 'opacity:0;transform:none'], [t + 0.1, 'opacity:1;transform:none'],
         [t + 0.75, `opacity:1;transform:translate(${r2(hub.x - q.x)}px,${r2(hub.y - q.y)}px)`], [[t + 0.8, loop.seconds], `opacity:0;transform:translate(${r2(hub.x - q.x)}px,${r2(hub.y - q.y)}px)`],
@@ -76,13 +78,13 @@ export function pulse({ theme: c, narrow }) {
     s.add(s.text(name, { x: bx, y, size: narrow ? 15 : 16.5, weight: 1.35 }));
     s.add(s.path(rect(bx, by, bw, barH), { fill: c.hair }));
     s.add(s.path(rect(bx, by, bw * share.at(-1), barH), { fill: c.mark, style: `transform-origin:${r2(bx)}px 0px;${loop.frames([
-      [[0, lands[0]], 'transform:scaleX(0)'],
-      ...lands.flatMap((t, i) => [[t + 0.5, `transform:scaleX(${r2(share[i] / share.at(-1))})`], [lands[i + 1] ?? 12.8, `transform:scaleX(${r2(share[i] / share.at(-1))})`]]),
-      [loop.seconds, 'transform:scaleX(0)'],
+      [[0, lands[0]], 'opacity:1;transform:scaleX(0)'],
+      ...lands.flatMap((t, i) => [[[t + 0.5, lands[i + 1] ?? LEAVE], `opacity:1;transform:scaleX(${r2(share[i] / share.at(-1))})`]]),
+      [LEAVE + FADE, 'opacity:0;transform:scaleX(1)'], [[LEAVE + FADE + 0.01, loop.seconds], 'opacity:0;transform:scaleX(0)'],
     ])}` }));
     share.forEach((v, i) => {
       const last = i === share.length - 1;
-      s.add(s.text(`${Math.round(v * 100)}%`, { x: bx + bw, y, size: narrow ? 15 : 16.5, anchor: 'end', weight: 1.5, opacity: last ? undefined : 0, style: loop.show(lands[i] + 0.1, last ? 12.8 : lands[i + 1], 0.12) }));
+      s.add(s.text(`${Math.round(v * 100)}%`, { x: bx + bw, y, size: narrow ? 15 : 16.5, anchor: 'end', weight: 1.5, opacity: last ? undefined : 0, style: last ? loop.frames([[[0, lands[i] + 0.1], 'opacity:0'], [[lands[i] + 0.22, LEAVE], 'opacity:1'], [[LEAVE + FADE, loop.seconds], 'opacity:0']]) : loop.show(lands[i] + 0.1, lands[i + 1], 0.12) }));
     });
   });
   return s;

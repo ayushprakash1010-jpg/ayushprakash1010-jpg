@@ -41,7 +41,7 @@ for (const [name, draw] of Object.entries(drawings)) {
 const count = (n) => n.toLocaleString('en-US');
 const { total, activeDays, longestRun } = data.contributions;
 const day = new Date(`${data.updated}T00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const merged = data.mergedPullRequests ? ` and ${count(data.mergedPullRequests)} merged pull requests` : '';
+const merged = data.mergedPullRequests ? ` and ${count(data.mergedPullRequests)} merged public pull requests` : '';
 const year = `${count(total)} contributions on ${activeDays} days${merged}. The longest run was ${longestRun} days in a row. Counted on ${day}.`;
 
 const quote = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
