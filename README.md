@@ -28,7 +28,7 @@ Turns construction drawings into measurement sheets in Excel, in the Nos × L ×
 </picture>
 </a>
 
-[Code](https://github.com/ayushprakash1010-jpg/BuildMetric) · Python, FastAPI, PyMuPDF, ezdxf, Shapely · about 1,500 automated tests
+[Code](https://github.com/ayushprakash1010-jpg/BuildMetric) · Python, FastAPI, PyMuPDF, ezdxf, Shapely · about 2,500 automated tests
 
 ### TenderProof
 
