@@ -11,7 +11,7 @@ AI can read and suggest, code does the arithmetic, and a person signs off. The p
 
 **Try one now:** [Pulse](https://questliv.com) puts live polls on the big screen, and people answer from their phones without an account. Press "Watch demo" to see it run.
 
-**Reach me:** [ayushprakash1010@gmail.com](mailto:ayushprakash1010@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ayush-prakash-822752245)
+**Reach me:** [Portfolio](https://ayushprakash1010-jpg.github.io/portfolio/) · [ayushprakash1010@gmail.com](mailto:ayushprakash1010@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ayush-prakash-822752245)
 
 ## Five projects
 
