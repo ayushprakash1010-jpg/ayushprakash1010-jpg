@@ -107,12 +107,12 @@ Each window is a project that really uses the tool, counted from its code. [The 
   <source media="(max-width: 640px) and (prefers-color-scheme:dark)" srcset="assets/elevation-narrow-dark.svg">
   <source media="(max-width: 640px)" srcset="assets/elevation-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/elevation-dark.svg">
-  <img src="assets/elevation-light.svg" width="100%" alt="One building for each week, taller for busier weeks. Each lit window is 10 contributions. 2,466 contributions in all; the busiest week had 318.">
+  <img src="assets/elevation-light.svg" width="100%" alt="One building for each week, taller for busier weeks. Each lit window is 10 contributions. 2,492 contributions in all; the busiest week had 318.">
 </picture>
 
 <!-- year -->
 
-2,466 contributions on 137 days and 228 merged public pull requests. The longest run was 28 days in a row. Counted on 1 January 2027.
+2,492 contributions on 138 days and 233 merged public pull requests. The longest run was 28 days in a row. Counted on 2 January 2027.
 
 <!-- /year -->
 
